@@ -1,4 +1,16 @@
+<div align="center">
+
+<sub>ADLLMRRC / FITNESS / LOCAL-FIRST</sub>
+
 # FitoPro
+
+**Track workouts, monitor progress and sync fitness data.**
+
+`HTML · CSS · JavaScript · Supabase`
+
+</div>
+
+---
 
 FitoPro is a static fitness tracker app built with plain HTML, CSS, and browser-side JavaScript. It supports local-first usage, Supabase authentication, cloud sync for user data, workout logging, stats, and profile management.
 
