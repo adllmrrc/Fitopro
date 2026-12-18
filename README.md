@@ -1,92 +1,229 @@
 <div align="center">
 
-<sub>ADLLMRRC / FITNESS / LOCAL-FIRST</sub>
+<img src="https://raw.githubusercontent.com/adllmrrc/adllmrrc/main/assets/feature-fitopro.svg" width="100%" alt="FitoPro — Local-first fitness tracker with Supabase sync"/>
 
 # FitoPro
 
-**Track workouts, monitor progress and sync fitness data.**
+**An installable, offline-first fitness tracker with workout builder, live session timer, heart-rate monitoring, progress analytics, and optional Supabase cloud sync.**
 
-`HTML · CSS · JavaScript · Supabase`
+[![Live Demo](https://img.shields.io/badge/🌐_Live_Demo-fitopro.vercel.app-5eead4?style=for-the-badge&logo=vercel)](https://fitopro.vercel.app/)
+[![PWA Ready](https://img.shields.io/badge/PWA-Installable-080c19?style=for-the-badge&logo=pwa&logoColor=5eead4)](https://fitopro.vercel.app/)
+[![Supabase](https://img.shields.io/badge/Supabase-Auth_%2B_DB_%2B_Realtime-3ECF8E?style=for-the-badge&logo=supabase)](https://supabase.com/)
+[![License](https://img.shields.io/badge/License-MIT-5eead4?style=for-the-badge)](LICENSE)
 
 </div>
 
 ---
 
-FitoPro is a static fitness tracker app built with plain HTML, CSS, and browser-side JavaScript. It supports local-first usage, Supabase authentication, cloud sync for user data, workout logging, stats, and profile management.
+## 🎯 Overview
 
-## Project structure
+FitoPro is a **production-grade Progressive Web App** built for serious athletes who want complete control over their training data. No forced accounts, no cloud dependency — your workouts live on your device first, with optional Supabase synchronization across devices when you choose.
 
-- `index.html`: main app shell
-- `css/styles.css`: UI styling
-- `js/app/App.js`: primary feature wiring and app flow
-- `js/app/appUi.js`: shared modal, toast, loading, and navigation helpers
-- `js/app/appData.js`: default workouts and static exercise data
-- `js/app/appStats.js`: computed stats helpers
-- `js/core/config.js`: client-safe public app configuration
-- `js/core/state.js`: local app state and persistence helpers
-- `js/core/supabaseClient.js`: Supabase client bootstrap
-- `js/core/sync.js`: offline queue syncing
-- `js/core/dataLoader.js`: cloud-to-local loading helpers
-- `js/core/dataService.js`: local/cloud mutation helpers
-- `vendor/supabase.js`: local copy of Supabase browser client
-- `supabase/schema.sql`: clean install schema for Supabase
+### Why FitoPro?
 
-## Local usage
+- **🏠 Local-First** — Works fully offline; data stored in IndexedDB
+- **☁️ Optional Sync** — Supabase auth + database + realtime when you sign in
+- **📱 Installable PWA** — Add to home screen, native feel, background sync
+- **🔒 Privacy by Design** — No analytics, no tracking, your data = your data
+- **⚡ Zero Dependencies** — Vanilla JS, no framework bloat
 
-This app is designed to run as a static site.
+---
 
-Options:
+## ✨ Features
 
-1. Open `index.html` directly from disk.
-2. Serve the folder with any static server.
-3. Deploy to Vercel or GitHub Pages.
+### 🏋️ Workout Builder
+- **Custom Builder** — Create programs from scratch: choose vibe, add exercises, tune work/rest blocks
+- **Starter Packs** — Load proven templates (PPL, Upper/Lower, Full Body) and customize
+- **Exercise Library** — Search by movement pattern, equipment, or muscle group
+- **Set/Rep/Weight Prescription** — Full control over volume and intensity
 
-## iPhone install
+### ⏱️ Live Session Timer
+- **Smart Timer** — Auto-rest countdowns, set tracking, exercise progression
+- **Heart Rate Zones** — Live BPM monitoring with zone visualization (simulated or CSV import)
+- **Session Logging** — One-tap set logging with weight, reps, RPE, notes
+- **Progress Tracking** — Real-time session progress bar, time elapsed, sets remaining
 
-1. Deploy the app to an `https://` URL.
-2. Open it in Safari on iPhone.
-3. Tap `Share`.
-4. Tap `Add to Home Screen`.
-5. Enable `Open as Web App` if iOS shows that option.
+### 📊 Analytics & Progress
+- **Weekly Activity** — Sessions, volume, calories, streak tracking
+- **Personal Records** — Automatic PR detection per exercise (weight, reps, volume)
+- **Workout History** — Filterable, searchable session log with export
+- **Body Metrics** — Weight, measurements, progress photos (local storage)
 
-Notes:
+### 👤 Profile & Goals
+- **Custom Goals** — Weekly frequency, body composition, strength targets
+- **Experience Levels** — Beginner → Elite progression with XP system
+- **Equipment Preferences** — Tailors starter packs and exercise suggestions
+- **Avatar & Bio** — Personalize your space
 
-- Service workers and full install behavior work on `https://` or `localhost`, not `file://`.
-- Once installed, the app can reopen from the Home Screen and reuse cached static assets offline.
+### 🔄 Cloud Sync (Optional)
+- **Supabase Auth** — Email/password + OAuth (Google)
+- **Realtime Sync** — Instant updates across devices
+- **Conflict Resolution** — Last-write-wins with local backup
+- **Guest Mode** — Full functionality without account
 
-## Supabase setup
+---
 
-1. Create a Supabase project.
-2. Open SQL Editor.
-3. Run `supabase/schema.sql`.
-4. Update `js/core/config.js` with your project URL and public anon key.
+## 🖥️ Screenshots
 
-Important:
+<div align="center">
 
-- Only public anon keys belong in `js/core/config.js`.
-- Never commit a service role key to the repo.
+| Home / Dashboard | Workout Builder | Live Session |
+|:---:|:---:|:---:|
+| ![Dashboard](assets/screenshots/fitopro-desktop-light-home.webp) | ![Builder](assets/screenshots/fitopro-desktop-light-services.webp) | ![Session](assets/screenshots/fitopro-dashboard-desktop.png) |
 
-## Deployment
+| Heart Rate Monitor | Progress Analytics | Profile & Sync |
+|:---:|:---:|:---:|
+| ![HR Monitor](assets/screenshots/fitopro-workouts-desktop.png) | ![Analytics](assets/screenshots/fitopro-progress-desktop.png) | ![Profile](assets/screenshots/fitopro-desktop-light-contact.webp) |
 
-### Vercel
+*Real application screenshots captured from [fitopro.vercel.app](https://fitopro.vercel.app/)*
 
-1. Import the GitHub repo into Vercel.
-2. Set the framework preset to `Other`.
-3. Deploy as a static site.
+</div>
 
-The included `vercel.json` keeps deployment minimal and static-host friendly.
+---
 
-### GitHub Pages
+## 🛠️ Tech Stack
 
-1. Push the repo to GitHub.
-2. Enable Pages for the branch you want to publish.
-3. Use the repository root as the published folder.
+| Layer | Technology |
+|-------|------------|
+| **Core** | Vanilla JavaScript (ES Modules) |
+| **Styling** | CSS Variables, CSS Grid, Flexbox, Fluid Typography |
+| **PWA** | Service Worker (Workbox-style), Web App Manifest, Install Prompt |
+| **Storage** | IndexedDB (idb) + localStorage fallback |
+| **Backend** | Supabase (PostgreSQL, Auth, Realtime, Storage) |
+| **Charts** | Custom SVG/Canvas (no charting lib) |
+| **Deploy** | Vercel (static) + Supabase (backend) |
+| **Icons** | Lucide (inline SVG) + custom |
 
-The included `.nojekyll` file helps GitHub Pages treat the repo as a plain static site.
+---
 
-## Notes
+## 📁 Project Structure
 
-- The app currently uses browser-global scripts for compatibility with `file://`.
-- `App.js` has been cleaned up, and common data, UI, and stats concerns have been extracted.
-- Further refactoring can continue by splitting timer, workout-flow, and profile logic into dedicated files.
-- PWA files now include `manifest.webmanifest`, `sw.js`, and install icons under `assets/icons/`.
+```
+Fitopro/
+├── index.html              # App shell + all modals (auth, builder, timer, HR, profile)
+├── manifest.webmanifest    # PWA manifest
+├── sw.js                   # Service worker (offline, cache, background sync)
+├── vercel.json             # Vercel deployment config
+├── css/
+│   └── styles.css          # Complete styling (CSS variables, responsive)
+├── js/
+│   ├── app/
+│   │   ├── App.js          # Primary app wiring (auth, workouts, timer, stats, HR, sync)
+│   │   ├── appData.js      # Default workouts, exercises, starter packs
+│   │   ├── appStats.js     # Stats computations (PRs, volume, streaks)
+│   │   └── appUi.js        # Modal, toast, nav, form helpers
+│   └── core/
+│       ├── authPages.js    # Auth UI (login, register, password reset)
+│       ├── cache.js        # IndexedDB wrapper (idb)
+│       ├── config.js       # Public config (Supabase URL/key)
+│       ├── dataLoader.js   # Initial data seeding
+│       ├── dataService.js  # CRUD for workouts, exercises, sessions
+│       ├── pwa.js          # Install prompt, update notification
+│       ├── state.js        # Reactive local state + persistence
+│       ├── supabaseClient.js # Supabase client init
+│       └── sync.js         # Offline queue + background sync
+├── auth/
+│   ├── confirm/            # Email confirmation page
+│   └── reset-password/     # Password reset page
+├── assets/
+│   ├── icons/              # PWA icons (72-512px, maskable)
+│   └── screenshots/        # App screenshots for documentation
+├── vendor/supabase.js      # Bundled Supabase JS client (offline-capable)
+└── supabase/
+    └── schema.sql          # Database schema (tables, RLS, functions)
+```
+
+---
+
+## 🚀 Quick Start
+
+### Prerequisites
+- Node.js 18+ (for local dev server)
+- Supabase account (optional, for cloud sync)
+
+### Local Development
+
+```bash
+# Clone
+git clone https://github.com/adllmrrc/Fitopro.git
+cd Fitopro
+
+# Serve locally (any static server)
+npx serve .          # or: python -m http.server 8080
+# Open http://localhost:3000 (or shown port)
+```
+
+### Supabase Setup (Optional)
+
+1. Create project at [supabase.com](https://supabase.com)
+2. Run `supabase/schema.sql` in SQL Editor
+3. Enable Email auth + Google OAuth in Authentication → Providers
+4. Copy **Project URL** and **Anon Key** to `js/core/config.js`:
+
+```js
+// js/core/config.js
+export const SUPABASE_URL = 'https://your-project.supabase.co'
+export const SUPABASE_ANON_KEY = 'your-anon-key'
+```
+
+5. Deploy to Vercel → Environment Variables → Add same keys
+
+### PWA Testing
+
+```bash
+# Must serve over HTTPS for PWA features
+# Use Vercel preview deployments or:
+npx serve --ssl-cert localhost.pem --ssl-key localhost-key.pem
+```
+
+---
+
+## 📱 PWA Features
+
+| Feature | Implementation |
+|---------|----------------|
+| **Install Prompt** | Custom `beforeinstallprompt` handler with dismissible banner |
+| **Offline Support** | Service worker caches app shell + assets; IndexedDB for data |
+| **Background Sync** | Queued mutations sync when connection restored |
+| **Update Notification** | `controllerchange` detection → toast with refresh button |
+| **Icons** | 72, 96, 128, 144, 152, 192, 384, 512px + maskable |
+| **Shortcuts** | App shortcuts: New Workout, Timer, Stats |
+
+---
+
+## 🔐 Privacy & Security
+
+- **No Analytics** — Zero tracking, no Google Analytics, no Mixpanel
+- **Local-First** — All data in IndexedDB until you explicitly enable sync
+- **Supabase RLS** — Row Level Security policies on all tables
+- **No Third-Party Scripts** — All code self-hosted
+- **CSP Ready** — Content Security Policy compatible
+
+---
+
+## 🧪 Testing Checklist
+
+- [ ] Fresh install (no data) → onboarding → create workout → log session
+- [ ] Guest mode full flow (no auth)
+- [ ] Sign up → email confirm → sync → sign in on second device
+- [ ] Offline: create workout, log sets → reconnect → verify sync
+- [ ] PWA install prompt appears → install → standalone launch
+- [ ] Update notification appears after deploy → refresh works
+- [ ] CSV HR import → session replay → zone analysis
+- [ ] PR detection: new max weight/reps/volume flags correctly
+
+---
+
+## 📄 License
+
+MIT License — see [LICENSE](LICENSE) for details.
+
+---
+
+<div align="center">
+
+**Built with intention by [Chahine Dahabi](https://github.com/adllmrrc)**
+
+[🌐 Live Demo](https://fitopro.vercel.app/) · [📦 Repository](https://github.com/adllmrrc/Fitopro) · [🐛 Issues](https://github.com/adllmrrc/Fitopro/issues) · [📬 Contact](mailto:Chahine.daha@gmail.com)
+
+</div>
