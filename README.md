@@ -1,15 +1,16 @@
 <div align="center">
 
-<img src="https://raw.githubusercontent.com/adllmrrc/adllmrrc/main/assets/feature-fitopro.svg" width="100%" alt="FitoPro — Local-first fitness tracker with Supabase sync"/>
+<img src="https://raw.githubusercontent.com/adllmrrc/adllmrrc/main/assets/brand/fitopro.jpg" width="100%" alt="FitoPro — Local-first fitness tracker with Supabase sync"/>
 
 # FitoPro
 
-**An installable, offline-first fitness tracker with workout builder, live session timer, heart-rate monitoring, progress analytics, and optional Supabase cloud sync.**
+**An installable fitness tracker with workout planning, session logging, progress views, and optional Supabase synchronization.**
 
 [![Live Demo](https://img.shields.io/badge/🌐_Live_Demo-fitopro.vercel.app-5eead4?style=for-the-badge&logo=vercel)](https://fitopro.vercel.app/)
 [![PWA Ready](https://img.shields.io/badge/PWA-Installable-080c19?style=for-the-badge&logo=pwa&logoColor=5eead4)](https://fitopro.vercel.app/)
 [![Supabase](https://img.shields.io/badge/Supabase-Auth_%2B_DB_%2B_Realtime-3ECF8E?style=for-the-badge&logo=supabase)](https://supabase.com/)
-[![License](https://img.shields.io/badge/License-MIT-5eead4?style=for-the-badge)](LICENSE)
+
+[Overview](#-overview) · [Screenshots](#-screenshots) · [Quick start](#-quick-start) · [Testing checklist](#-testing-checklist)
 
 </div>
 
@@ -17,7 +18,7 @@
 
 ## 🎯 Overview
 
-FitoPro is a **production-grade Progressive Web App** built for serious athletes who want complete control over their training data. No forced accounts, no cloud dependency — your workouts live on your device first, with optional Supabase synchronization across devices when you choose.
+FitoPro is a **Progressive Web App** built for serious athletes who want complete control over their training data. No forced accounts, no cloud dependency — your workouts live on your device first, with optional Supabase synchronization across devices when you choose.
 
 ### Why FitoPro?
 
@@ -25,7 +26,7 @@ FitoPro is a **production-grade Progressive Web App** built for serious athletes
 - **☁️ Optional Sync** — Supabase auth + database + realtime when you sign in
 - **📱 Installable PWA** — Add to home screen, native feel, background sync
 - **🔒 Privacy by Design** — No analytics, no tracking, your data = your data
-- **⚡ Zero Dependencies** — Vanilla JS, no framework bloat
+- **Lightweight frontend** — Vanilla JS with a bundled Supabase client
 
 ---
 
@@ -149,8 +150,8 @@ git clone https://github.com/adllmrrc/Fitopro.git
 cd Fitopro
 
 # Serve locally (any static server)
-npx serve .          # or: python -m http.server 8080
-# Open http://localhost:3000 (or shown port)
+python -m http.server 8080
+# Open http://localhost:8080
 ```
 
 ### Supabase Setup (Optional)
@@ -166,7 +167,7 @@ export const SUPABASE_URL = 'https://your-project.supabase.co'
 export const SUPABASE_ANON_KEY = 'your-anon-key'
 ```
 
-5. Deploy to Vercel → Environment Variables → Add same keys
+5. For deployment, configure the public project URL and client key in the application configuration. Never include a service-role key or private credentials in client-side code.
 
 ### PWA Testing
 
@@ -216,14 +217,14 @@ npx serve --ssl-cert localhost.pem --ssl-key localhost-key.pem
 
 ## 📄 License
 
-MIT License — see [LICENSE](LICENSE) for details.
+No license file is currently included in this repository; public visibility alone does not grant permission to reuse the code.
 
 ---
 
 <div align="center">
 
-**Built with intention by [Chahine Dahabi](https://github.com/adllmrrc)**
+**Built by [Chahine Dahabi](https://github.com/adllmrrc)**
 
-[🌐 Live Demo](https://fitopro.vercel.app/) · [📦 Repository](https://github.com/adllmrrc/Fitopro) · [🐛 Issues](https://github.com/adllmrrc/Fitopro/issues) · [📬 Contact](mailto:Chahine.daha@gmail.com)
+[🌐 Live Demo](https://fitopro.vercel.app/) · [📦 Repository](https://github.com/adllmrrc/Fitopro) · [🐛 Issues](https://github.com/adllmrrc/Fitopro/issues) · [Portfolio](https://portfolio-dahabi.vercel.app/) · [LinkedIn](https://www.linkedin.com/in/chahine-dahabi-7a86431b0/)
 
 </div>
