@@ -69,13 +69,13 @@ FitoPro is a **production-grade Progressive Web App** built for serious athletes
 
 | Home / Dashboard | Workout Builder | Live Session |
 |:---:|:---:|:---:|
-| ![Dashboard](assets/screenshots/fitopro-desktop-light-home.webp) | ![Builder](assets/screenshots/fitopro-desktop-light-services.webp) | ![Session](assets/screenshots/fitopro-dashboard-desktop.png) |
+| ![Home dashboard](assets/screenshots/fitopro-home.webp) | ![Workout builder](assets/screenshots/fitopro-workout-builder.webp) | ![Live session timer](assets/screenshots/fitopro-live-session.webp) |
 
-| Heart Rate Monitor | Progress Analytics | Profile & Sync |
+| Workout Picker | Progress Analytics | Profile (Guest Mode) |
 |:---:|:---:|:---:|
-| ![HR Monitor](assets/screenshots/fitopro-workouts-desktop.png) | ![Analytics](assets/screenshots/fitopro-progress-desktop.png) | ![Profile](assets/screenshots/fitopro-desktop-light-contact.webp) |
+| ![Workout picker](assets/screenshots/fitopro-workout-picker.webp) | ![Progress analytics](assets/screenshots/fitopro-progress.webp) | ![Guest profile](assets/screenshots/fitopro-profile.webp) |
 
-*Real application screenshots captured from [fitopro.vercel.app](https://fitopro.vercel.app/)*
+*Real application screenshots captured from [fitopro.vercel.app](https://fitopro.vercel.app/) in guest mode.*
 
 </div>
 
